@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protein &amp; Kreatin</title>
+<meta name="description" content="Täglich abhaken, ob du Protein und Kreatin genommen hast.">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Supps">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Protein &amp; Kreatin</h1>
+    <div class="date" id="dateLabel"></div>
+  </header>
+
+  <section class="checks" aria-label="Einnahme abhaken">
+    <button class="check p" id="btnP" aria-pressed="false">
+      <span class="name">Protein</span>
+      <span class="dose">Shake oder Portion</span>
+      <span class="state"><span class="tick"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Noch offen</span></span>
+    </button>
+    <button class="check k" id="btnK" aria-pressed="false">
+      <span class="name">Kreatin</span>
+      <span class="dose">3–5 g täglich</span>
+      <span class="state"><span class="tick"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Noch offen</span></span>
+    </button>
+  </section>
+  <button class="link" id="backToday" hidden>Zurück zu heute</button>
+
+  <section class="stats" aria-label="Serien">
+    <div class="stat p"><span class="label">Protein-Serie</span><span class="num" id="streakP">0 Tage</span><span class="sub" id="rateP">–</span></div>
+    <div class="stat k"><span class="label">Kreatin-Serie</span><span class="num" id="streakK">0 Tage</span><span class="sub" id="rateK">–</span></div>
+  </section>
+
+  <section class="cal">
+    <h2>Letzte 8 Wochen</h2>
+    <div class="legend"><span><i class="dot p"></i>Protein</span><span><i class="dot k"></i>Kreatin</span><span>Tag antippen zum Nachtragen</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="backup">
+    <h2>Sicherung</h2>
+    <p>Deine Einträge bleiben nur auf diesem Gerät. Speichere ab und zu eine Sicherung, z. B. bevor du den Browser zurücksetzt.</p>
+    <div class="row">
+      <button class="btn" id="exportBtn">Sicherung speichern</button>
+      <label class="btn" for="importFile">Sicherung laden</label>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="status" id="status" role="status"></div>
+  </section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
